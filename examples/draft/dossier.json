@@ -1,0 +1,145 @@
+{
+  "subject": "draft.invalid",
+  "started_utc": "2026-12-23T12:31:46+00:00",
+  "results": [
+    {
+      "name": "Mail",
+      "status": "SUCCESS",
+      "detail": "Fictional non-sending domain",
+      "data": {
+        "records": {
+          "A": "192.0.2.10",
+          "AAAA": "2001:db8::10",
+          "MX": "10 mail.draft.invalid",
+          "NS": "ns.draft.invalid",
+          "TXT": "v=spf1 -all",
+          "DMARC": null
+        },
+        "SPF": "present / deny all",
+        "DMARC": "absent"
+      },
+      "observations": [
+        "No DMARC policy in the exercise. Review mail settings before release."
+      ]
+    },
+    {
+      "name": "Certificates",
+      "status": "SUCCESS",
+      "detail": "Labels only; not active hosts",
+      "data": {
+        "entries": [
+          "www.draft.invalid",
+          "*.www.draft.invalid",
+          "WWW.draft.invalid.",
+          "preview.draft.invalid"
+        ],
+        "labels": [
+          "preview.draft.invalid",
+          "www.draft.invalid"
+        ]
+      },
+      "observations": [
+        "Check whether the preview label belongs in the release inventory."
+      ]
+    },
+    {
+      "name": "Registration",
+      "status": "SUCCESS",
+      "detail": "Snapshot clock, not run time",
+      "data": {
+        "registrar": "Mock Registry",
+        "created": "2025-01-10",
+        "expires": "2027-01-10",
+        "status": "ok",
+        "as_of": "2025-01-15",
+        "age_days": 5
+      },
+      "observations": [
+        "Recent registration in this exercise is not evidence of abuse."
+      ]
+    },
+    {
+      "name": "Metadata",
+      "status": "SUCCESS",
+      "detail": "4/4 files read",
+      "data": {
+        "files": [
+          {
+            "file": "card.jpg",
+            "expected_sha256": "b6d54ead06a91b7d682257d9a6e00e944ce867bebbbcacda4dc5c5d3823e55c7",
+            "status": "SUCCESS",
+            "fields": {
+              "camera": "ExampleCam-Z",
+              "software": "MockStudio 8.0",
+              "modified": "2025:01:09 10:11:12",
+              "original": "2025:01:09 10:10:00",
+              "latitude": -0.01,
+              "longitude": -0.02
+            },
+            "flags": [
+              "device model",
+              "software version",
+              "location"
+            ]
+          },
+          {
+            "file": "clean.png",
+            "expected_sha256": "f8b30d5f750724441876f97b1763d1951c0270738013d24e5fe2d2c8ccdb55c5",
+            "status": "SUCCESS",
+            "fields": {},
+            "flags": []
+          },
+          {
+            "file": "note.pdf",
+            "expected_sha256": "9c5752c9def5f2822ce05c802161c7d8cf1ba89a69278dbb20bc3bbb220eb386",
+            "status": "SUCCESS",
+            "fields": {
+              "Author": "C:\\Users\\Fixture-07\\Drafts",
+              "Creator": "Imaginary Editor 4.2",
+              "Producer": "Fixture Lab 1.0",
+              "created": "2025-01-10T12:00:00+00:00",
+              "modified": "2025-01-08T16:00:00+00:00"
+            },
+            "flags": [
+              "author",
+              "local path",
+              "software version",
+              "date order"
+            ]
+          },
+          {
+            "file": "proof.tiff",
+            "expected_sha256": "664652063339be800b2278cd63c8f383f706136a3bf9397ac098302c9e485a5c",
+            "status": "SUCCESS",
+            "fields": {
+              "camera": "ExampleCam-Z",
+              "software": "MockStudio 8.0",
+              "modified": "2025:01:09 10:11:12",
+              "original": "2025:01:09 10:10:00"
+            },
+            "flags": [
+              "device model",
+              "software version"
+            ]
+          }
+        ]
+      },
+      "observations": [
+        "card.jpg: review device model, software version, location before sharing.",
+        "note.pdf: review author, local path, software version, date order before sharing.",
+        "proof.tiff: review device model, software version before sharing."
+      ]
+    },
+    {
+      "name": "Reputation",
+      "status": "SKIPPED",
+      "detail": "Not evaluated in this edition",
+      "data": {},
+      "observations": []
+    }
+  ],
+  "status": "SUCCESS",
+  "scope": "SYNTHETIC / OFFLINE",
+  "schema": "recontrace.training.v1",
+  "redacted": false
+}

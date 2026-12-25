@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReconTrace | reviewed.invalid</title><style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:30px 4%;max-width:1180px;background:#f2f5f8;
+color:#172d40;font:16px/1.5 system-ui,sans-serif}
+header{background:#102a40;color:#eff8ff;border-radius:16px;padding:26px 30px}
+header b{color:#7ce6ce;letter-spacing:2px;font-size:13px}
+h1{font-size:clamp(23px,5vw,36px);margin:10px 0}
+h2{font-size:20px;margin:32px 0 10px}
+section{overflow:auto;background:white;border-radius:12px;border:1px solid #dfe7ed}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:10px 16px;vertical-align:top;border-bottom:1px solid #e6ecf1}
+th{background:#dce7ef}td:first-child{font-weight:600;white-space:nowrap}
+td:last-child{min-width:215px;overflow-wrap:anywhere}
+mark{font:600 13px monospace;padding:4px 8px;border-radius:5px;color:#245065;background:#e4edf5}
+.SUCCESS{background:#d3f6eb;color:#075b4a}
+.ERROR,.PARTIAL{background:#ffead8;color:#8d370b}
+@media print{body{padding:0}header{color:#102a40;background:none;padding:0}
+section{overflow:visible}table{font-size:10pt}td,th{padding:4px}tr,h2{break-inside:avoid}
+h2{break-after:avoid}}
+</style></head>
+<body><header><b>RECONTRACE / RELEASE REVIEW</b>
+<h1>reviewed.invalid <mark class="PARTIAL">PARTIAL</mark></h1>
+SYNTHETIC / OFFLINE | 2026-12-23T12:31:46+00:00 | Values withheld</header><p>Status measures coverage, not safety. All names, records and coordinates are artificial.</p>
+<h2>Collection summary</h2><section><table><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Coverage</th></tr></thead><tbody><tr><td>Mail</td><td><mark class="SUCCESS">SUCCESS</mark></td><td>Fictional non-sending domain</td></tr><tr><td>Certificates</td><td><mark class="ERROR">ERROR</mark></td><td>Simulated timeout; coverage unknown</td></tr><tr><td>Registration</td><td><mark class="SUCCESS">SUCCESS</mark></td><td>Snapshot clock, not run time</td></tr><tr><td>Metadata</td><td><mark class="PARTIAL">PARTIAL</mark></td><td>4/5 files read</td></tr><tr><td>Reputation</td><td><mark class="SKIPPED">SKIPPED</mark></td><td>Not evaluated in this edition</td></tr></tbody></table></section><h2>Fictional infrastructure</h2><section><table><thead><tr><th scope="col">Source</th><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Record</td><td>A</td><td>192.0.2.10</td></tr><tr><td>Record</td><td>AAAA</td><td>2001:db8::10</td></tr><tr><td>Record</td><td>MX</td><td>10 mail.reviewed.invalid</td></tr><tr><td>Record</td><td>NS</td><td>ns.reviewed.invalid</td></tr><tr><td>Record</td><td>TXT</td><td>v=spf1 -all</td></tr><tr><td>Record</td><td>DMARC</td><td>v=DMARC1; p=reject</td></tr><tr><td>Mail</td><td>SPF</td><td>present / deny all</td></tr><tr><td>Mail</td><td>DMARC</td><td>present / reject</td></tr><tr><td>Registration</td><td>registrar</td><td>Mock Registry</td></tr><tr><td>Registration</td><td>created</td><td>2023-05-02</td></tr><tr><td>Registration</td><td>expires</td><td>2027-01-10</td></tr><tr><td>Registration</td><td>status</td><td>ok</td></tr><tr><td>Registration</td><td>as_of</td><td>2025-01-15</td></tr><tr><td>Registration</td><td>age_days</td><td>624</td></tr></tbody></table></section><h2>File metadata</h2><section><table><thead><tr><th scope="col">Fixture</th><th scope="col">Status</th><th scope="col">Review</th><th scope="col">Selected tags</th></tr></thead><tbody><tr><td>card.jpg</td><td><mark class="SUCCESS">SUCCESS</mark></td><td>device model, software version, location</td><td>camera: [withheld]; software: [withheld]; modified: [withheld]; original: [withheld]; latitude: [withheld]; longitude: [withheld]</td></tr><tr><td>clean.png</td><td><mark class="SUCCESS">SUCCESS</mark></td><td>None flagged</td><td>No selected tags</td></tr><tr><td>note.pdf</td><td><mark class="SUCCESS">SUCCESS</mark></td><td>author, local path, software version, date order</td><td>Author: [withheld]; Creator: [withheld]; Producer: [withheld]; created: [withheld]; modified: [withheld]</td></tr><tr><td>proof.tiff</td><td><mark class="SUCCESS">SUCCESS</mark></td><td>device model, software version</td><td>camera: [withheld]; software: [withheld]; modified: [withheld]; original: [withheld]</td></tr><tr><td>broken.pdf</td><td><mark class="ERROR">ERROR</mark></td><td>PdfReadError</td><td>Not read</td></tr></tbody></table></section><h2>Review before release</h2><section><table><thead><tr><th scope="col">Source</th><th scope="col">Observation</th></tr></thead><tbody><tr><td>Certificates</td><td>Incomplete coverage. Do not infer absence.</td></tr><tr><td>Metadata</td><td>Incomplete coverage. Do not infer absence.</td></tr><tr><td>Metadata</td><td>card.jpg: review device model, software version, location before sharing.</td></tr><tr><td>Metadata</td><td>note.pdf: review author, local path, software version, date order before sharing.</td></tr><tr><td>Metadata</td><td>proof.tiff: review device model, software version before sharing.</td></tr><tr><td>Metadata</td><td>broken.pdf: unreadable or unverified; no clearance.</td></tr></tbody></table></section>
+</body></html>

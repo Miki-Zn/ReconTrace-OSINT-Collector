@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReconTrace | Offline evidence lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d2234;color:#edf6ff;font:17px/1.55 system-ui,sans-serif}
+main{width:min(94%,990px);margin:7vh auto;padding:12px}
+header{border-top:3px solid #68e1c4;padding-top:20px;color:#75e8cc;
+letter-spacing:2px;font:600 14px monospace}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.04;letter-spacing:-.04em;margin:28px 0}
+p{max-width:66ch}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;margin:32px 0}
+article{background:#f4f8fc;color:#163044;padding:26px;border-radius:16px;display:flex;flex-direction:column}
+h2{font-size:24px;margin:12px 0 0}
+strong{font:700 14px monospace;color:#07654e}article+article strong{color:#934309}
+a{color:#70e8cf;text-underline-offset:4px}article a{color:#144a6e}
+nav{display:flex;gap:14px;align-items:center;margin-top:auto;flex-wrap:wrap;padding-top:14px}
+nav a:first-child{padding:10px 15px;border-radius:9px;background:#13344b;color:white;text-decoration:none}
+a:focus-visible{outline:3px solid #ec9226;outline-offset:3px}
+</style></head>
+<body><main>
+<header>RECONTRACE &nbsp; / &nbsp; OFFLINE LAB &nbsp; / &nbsp; 1.0.0</header>
+<h1>What would you share?</h1>
+<p>Inspect a fictional release package. Distinguish a missing policy from a missing
+observation, then decide which document properties should stay private.</p>
+<section>
+<article><strong>01 &nbsp; SUCCESS &nbsp; / &nbsp; 4 OF 4 FILES</strong>
+<h2>Review a draft</h2>
+<p>Find the path in a PDF and the location in a camera test card.
+Why is a complete report not the same as clearance to publish?</p>
+<nav><a href="examples/draft/dossier.html">Open review</a><a href="examples/draft/dossier.md">Markdown</a>
+<a href="examples/draft/dossier.json">JSON</a></nav></article>
+<article><strong>02 &nbsp; PARTIAL &nbsp; / &nbsp; 4 OF 5 FILES</strong>
+<h2>Handle missing evidence</h2>
+<p>A certificate card times out and a document fails to open.
+Which findings survived? Compare the withheld values with the first report.</p>
+<nav><a href="examples/partial/dossier.html">Open review</a><a href="examples/partial/dossier.md">Markdown</a>
+<a href="examples/partial/dossier.json">JSON</a></nav></article>
+</section>
+<p>All records and files are synthetic. These are saved examples, not live lookups.
+See the <a href="README.md">CLI guide</a> to repeat both exercises.</p>
+</main></body></html>
