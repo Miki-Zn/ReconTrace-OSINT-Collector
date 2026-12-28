@@ -1,0 +1,254 @@
+{
+  "scope": "SYNTHETIC / OFFLINE",
+  "mask_values": true,
+  "runs": [
+    {
+      "subject": "draft.invalid",
+      "started_utc": "2026-12-27T21:05:04+00:00",
+      "status": "SUCCESS",
+      "redacted": false
+    },
+    {
+      "subject": "reviewed.invalid",
+      "started_utc": "2026-12-27T21:05:04+00:00",
+      "status": "PARTIAL",
+      "redacted": true
+    }
+  ],
+  "changes": [
+    [
+      "Masked",
+      "Report / redaction",
+      "Off",
+      "On"
+    ],
+    [
+      "Status",
+      "Report / status",
+      "SUCCESS",
+      "PARTIAL"
+    ],
+    [
+      "Changed",
+      "Report / subject",
+      "draft.invalid",
+      "reviewed.invalid"
+    ],
+    [
+      "Changed",
+      "Mail / DMARC",
+      "absent",
+      "present / reject"
+    ],
+    [
+      "Changed",
+      "Mail / records.DMARC",
+      "null",
+      "v=DMARC1; p=reject"
+    ],
+    [
+      "Changed",
+      "Mail / records.MX",
+      "10 mail.draft.invalid",
+      "10 mail.reviewed.invalid"
+    ],
+    [
+      "Changed",
+      "Mail / records.NS",
+      "ns.draft.invalid",
+      "ns.reviewed.invalid"
+    ],
+    [
+      "Changed",
+      "Mail / notes",
+      "[\"No DMARC policy in the exercise. Review mail settings before release.\"]",
+      "[]"
+    ],
+    [
+      "Status",
+      "Certificates",
+      "SUCCESS",
+      "ERROR"
+    ],
+    [
+      "Unknown",
+      "Certificates / coverage",
+      "Labels only; not active hosts",
+      "Simulated timeout; coverage unknown"
+    ],
+    [
+      "Changed",
+      "Registration / age_days",
+      "5",
+      "624"
+    ],
+    [
+      "Changed",
+      "Registration / created",
+      "2025-01-10",
+      "2023-05-02"
+    ],
+    [
+      "Changed",
+      "Registration / notes",
+      "[\"Recent registration in this exercise is not evidence of abuse.\"]",
+      "[]"
+    ],
+    [
+      "Status",
+      "Metadata",
+      "SUCCESS",
+      "PARTIAL"
+    ],
+    [
+      "Added",
+      "broken.pdf",
+      "-",
+      "ERROR"
+    ],
+    [
+      "Masked",
+      "card.jpg / camera",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "card.jpg / latitude",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "card.jpg / longitude",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "card.jpg / modified",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "card.jpg / original",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "card.jpg / software",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "note.pdf / Author",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "note.pdf / Creator",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "note.pdf / Producer",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "note.pdf / created",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "note.pdf / modified",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / Author",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / Creator",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / Producer",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / created",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / modified",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / xmp_author",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / xmp_created",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / xmp_modified",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "packet.pdf / xmp_producer",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "proof.tiff / camera",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "proof.tiff / modified",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "proof.tiff / original",
+      "[withheld]",
+      "[withheld]"
+    ],
+    [
+      "Masked",
+      "proof.tiff / software",
+      "[withheld]",
+      "[withheld]"
+    ]
+  ]
+}

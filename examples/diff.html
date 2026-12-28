@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-IzSxQogmlv+L5W8cAUvuSTPM3af5ffKqoTTvOgCsTjQ='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReconTrace | Compare</title><style>*{box-sizing:border-box}
+:root{--ink:#142d40;--muted:#51687a;--line:#d7e1e6;--teal:#007765}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:15px/1.5 "Segoe UI",sans-serif}
+main,.bar{width:93%;max-width:1160px;margin:auto}
+header{background:#102b3c;color:white}
+.bar,.brand,.head,.card,.tools,.run,.track,.metric{display:flex;align-items:center}
+.bar,.head,.card,.tools,.run{justify-content:space-between}
+.bar{height:64px}.brand{font-size:20px;font-weight:650;letter-spacing:-.4px}
+.brand svg{margin-right:10px}.bar small,.eyebrow,b,.tag,th,.pill{font:600 12px/1.4 Consolas,monospace;letter-spacing:.6px}
+.bar small{color:#8eebd9}.eyebrow{color:var(--teal);margin-top:24px}
+h1{font-size:34px;letter-spacing:-1px;margin:2px 0;line-height:1.25}
+h2{font-size:19px;letter-spacing:-.2px;margin:0}
+p{margin:5px 0 0;color:var(--muted)}
+main{padding-bottom:42px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.card,section,.run,.tools{background:white;border:1px solid var(--line);border-radius:12px}
+.card{padding:13px 18px;border-top:3px solid var(--tone);color:var(--tone)}
+.card strong{font-size:30px;font-weight:600;line-height:1.2}
+.SUCCESS,.Added{--tone:#007263;--bg:#dbf6ed}
+.PARTIAL,.Changed,.Removed{--tone:#915109;--bg:#fff0d6}
+.ERROR,.Unknown{--tone:#a33440;--bg:#ffe7e8}
+.SKIPPED,.Masked{--tone:#596478;--bg:#ebeff5}
+.Status{--tone:#3e56ab;--bg:#e7edff}
+.pill{display:inline-block;padding:4px 9px;border-radius:6px;color:var(--tone);background:var(--bg)}
+.pill:before{content:"";display:inline-block;border-radius:50%;width:7px;height:7px;background:currentColor;margin-right:7px}
+section{margin-top:16px;overflow:hidden}
+.title{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.title small,.muted,time{color:var(--muted)}
+.flow{display:block;width:100%;min-width:610px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{padding:10px 18px;border-top:1px solid #e6ecef}
+th{background:#f7fafb;color:var(--muted);text-transform:uppercase}
+td:first-child{font-weight:600;white-space:nowrap;width:18%}
+td{overflow-wrap:anywhere;min-width:115px}td:last-child{min-width:198px}
+td:nth-child(2){min-width:145px}tr:hover{background:#f7fcfc}
+.timeline{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:18px;border-top:1px solid #e6ecef;padding:12px 20px}
+.timeline strong,.timeline time{display:block}.timeline time{font:13px Consolas,monospace;margin-top:3px}
+.track{gap:12px;justify-content:space-between;font-size:13px}
+.track i{position:relative;flex:1;background:#73bdb3;height:2px;min-width:30px}
+.track i:before,.track i:after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#008573}
+.track i:after{right:0}.warn i,.warn i:before,.warn i:after{background:#cf7a20}
+.warn{color:#884608}.note{font-size:14px;padding:12px 20px;background:#fff6e6;color:#80501f}
+.tools{gap:12px;padding:11px 16px;margin-top:18px;flex-wrap:wrap}
+input,select{border:1px solid #becfd6;background:white;color:var(--ink);font:inherit;padding:7px 10px;border-radius:7px}
+input{flex:1;min-width:140px}output{color:var(--muted);font-size:14px}
+.runs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.run{padding:16px;flex-wrap:wrap;gap:8px}.run strong{display:block;font-size:19px}
+.run small{color:var(--muted)}.tag{color:var(--teal)}
+.diff td:nth-child(2){font:14px Consolas,monospace;width:30%}
+footer{padding:18px 0;color:var(--muted);font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr;gap:8px}.timeline,.runs{grid-template-columns:1fr}
+.timeline{gap:7px}.head,.title{align-items:flex-start;flex-direction:column;gap:8px}
+.bar small{font-size:10px}.card{padding:10px}.card strong{font-size:22px}
+h1{font-size:28px}.brand{font-size:17px}td,th{padding:8px}.tools{gap:6px}.pill{font-size:11px}}
+@media print{.tools{display:none}header{background:white;color:var(--ink)}
+section,.scroll{overflow:visible}.flow{min-width:0}tr,.timeline{break-inside:avoid}
+td,th{font-size:10pt;padding:4px;min-width:0!important}.card{padding:6px}.grid{gap:4px}}
+.flow.compact{display:none}
+@media(max-width:680px){
+.flow.wide{display:none}.flow.compact{display:block;min-width:0}
+.timeline{padding:10px 12px}.track{gap:5px}.timeline time{font-size:12px}
+.track i{min-width:12px}.tools input{width:100%}.tools output{margin-left:auto}
+.bar small{letter-spacing:0}.card{padding:10px}.grid,.runs,.track{min-width:0}
+}
+@media(max-width:365px){.timeline time{max-width:95px}.bar small{max-width:85px}.card b{font-size:10px}}
+</style></head>
+<body class="diff"><header><div class="bar"><div class="brand">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+<g fill="none" stroke="#78e6cf" stroke-width="2.5"><circle cx="14" cy="14" r="11"/>
+<circle cx="14" cy="14" r="5"/><path d="M22 22L30 30M14 0V8M0 14H8"/></g></svg>
+ReconTrace</div><small>SYNTHETIC / OFFLINE</small></div></header>
+<main><div class="eyebrow">SNAPSHOT COMPARISON</div>
+<h1>Snapshot changes</h1><p>Added and removed refer to report contents, not real-world events.</p><div class="runs"><div class="run"><div><div class="tag">BEFORE</div><strong>draft.invalid</strong><small>2026-12-27T21:05:04+00:00</small></div><span class="pill SUCCESS">SUCCESS</span></div><div class="run"><div><div class="tag">AFTER</div><strong>reviewed.invalid</strong><small>2026-12-27T21:05:04+00:00</small></div><span class="pill PARTIAL">PARTIAL</span></div></div><div class="grid"><div class="card Status"><b>STATUS</b><strong>3</strong></div><div class="card Changed"><b>CHANGED</b><strong>9</strong></div><div class="card Masked"><b>MASKED</b><strong>25</strong></div><div class="card Unknown"><b>UNKNOWN</b><strong>1</strong></div></div><p>Added: 1 &nbsp; / &nbsp; Removed: 0</p><div class="note">Redaction applies to both sides. Masked does not imply a value changed.</div><p>Different exercises selected. Do not interpret this as a history of one subject.</p>
+<div class="tools"><input type="search" aria-label="Filter table rows" placeholder="Filter table rows...">
+<select aria-label="Row category"><option value="">All rows</option><option>Status</option><option>Changed</option><option>Added</option><option>Removed</option><option>Masked</option><option>Unknown</option></select>
+<output aria-live="polite"></output></div>
+<section><div class="title"><h2>Differences</h2><small>39 rows</small></div><div class="scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>Report / redaction</td><td>Off</td><td>On</td></tr><tr data-kind="Status"><td><span class="pill Status">Status</span></td><td>Report / status</td><td><span class="pill SUCCESS">SUCCESS</span></td><td><span class="pill PARTIAL">PARTIAL</span></td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Report / subject</td><td>draft.invalid</td><td>reviewed.invalid</td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Mail / DMARC</td><td>absent</td><td>present / reject</td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Mail / records.DMARC</td><td>null</td><td>v=DMARC1; p=reject</td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Mail / records.MX</td><td>10 mail.draft.invalid</td><td>10 mail.reviewed.invalid</td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Mail / records.NS</td><td>ns.draft.invalid</td><td>ns.reviewed.invalid</td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Mail / notes</td><td>[&quot;No DMARC policy in the exercise. Review mail settings before release.&quot;]</td><td>[]</td></tr><tr data-kind="Status"><td><span class="pill Status">Status</span></td><td>Certificates</td><td><span class="pill SUCCESS">SUCCESS</span></td><td><span class="pill ERROR">ERROR</span></td></tr><tr data-kind="Unknown"><td><span class="pill Unknown">Unknown</span></td><td>Certificates / coverage</td><td>Labels only; not active hosts</td><td>Simulated timeout; coverage unknown</td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Registration / age_days</td><td>5</td><td>624</td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Registration / created</td><td>2025-01-10</td><td>2023-05-02</td></tr><tr data-kind="Changed"><td><span class="pill Changed">Changed</span></td><td>Registration / notes</td><td>[&quot;Recent registration in this exercise is not evidence of abuse.&quot;]</td><td>[]</td></tr><tr data-kind="Status"><td><span class="pill Status">Status</span></td><td>Metadata</td><td><span class="pill SUCCESS">SUCCESS</span></td><td><span class="pill PARTIAL">PARTIAL</span></td></tr><tr data-kind="Added"><td><span class="pill Added">Added</span></td><td>broken.pdf</td><td>-</td><td><span class="pill ERROR">ERROR</span></td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>card.jpg / camera</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>card.jpg / latitude</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>card.jpg / longitude</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>card.jpg / modified</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>card.jpg / original</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>card.jpg / software</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>note.pdf / Author</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>note.pdf / Creator</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>note.pdf / Producer</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>note.pdf / created</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>note.pdf / modified</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / Author</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / Creator</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / Producer</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / created</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / modified</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / xmp_author</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / xmp_created</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / xmp_modified</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>packet.pdf / xmp_producer</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>proof.tiff / camera</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>proof.tiff / modified</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>proof.tiff / original</td><td>[withheld]</td><td>[withheld]</td></tr><tr data-kind="Masked"><td><span class="pill Masked">Masked</span></td><td>proof.tiff / software</td><td>[withheld]</td><td>[withheld]</td></tr></tbody></table></div></section><footer>Status measures coverage, not safety. All names, records and coordinates are artificial. Filters affect tables only.</footer></main>
+<script>const search = document.querySelector('input'), menu = document.querySelector('select');
+const rows = Array.from(document.querySelectorAll('tbody tr'));
+function filter(){
+ const q=search.value.toLowerCase().trim();
+ let shown=0;
+ for(const row of rows){
+   row.hidden = !(row.textContent.toLowerCase().includes(q) &&
+     (!menu.value || row.dataset.kind===menu.value));
+   if(!row.hidden) shown++;
+ }
+ document.querySelector('output').textContent=shown+' / '+rows.length+' rows';
+}
+search.addEventListener('input',filter);
+menu.addEventListener('change',filter);
+filter();</script></body></html>

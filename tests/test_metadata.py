@@ -47,7 +47,7 @@ def test_positive():
 def test_bad_fixture_does_not_cancel_batch():
     result = metadata(("broken.pdf", *VALID))
     assert result.status == "PARTIAL"
-    assert [r["status"] for r in result.data["files"]] == ["ERROR"] + ["SUCCESS"] * 4
+    assert [r["status"] for r in result.data["files"]] == ["ERROR"] + ["SUCCESS"] * len(VALID)
     assert metadata(["broken.pdf"]).status == "ERROR"
 
 
@@ -55,3 +55,24 @@ def test_changed_digest(monkeypatch):
     from recontrace.fixtures import DIGESTS
     monkeypatch.setitem(DIGESTS, "card.jpg", "0" * 64)
     assert row("card.jpg")["status"] == "ERROR"
+
+
+def test_xmp_and_info_separate():
+    packet = row("packet.pdf")
+    fields = packet["fields"]
+    assert packet["xmp"] == "CHECKED"
+    assert fields["xmp_author"] == "Fixture Studio" and fields["xmp_producer"] == "Training Press 2.0"
+    assert fields["xmp_modified"] > fields["xmp_created"]
+    assert fields["modified"] < fields["created"]
+    assert row("note.pdf")["xmp"] == "ABSENT"
+    assert row("card.jpg")["xmp"] == row("broken.pdf")["xmp"] == "NOT_CHECKED"
+
+
+def test_unsupported_xmp_retains_info(monkeypatch):
+    def unsupported(reader):
+        raise ValueError("unreadable packet")
+    monkeypatch.setattr(PdfReader, "xmp_metadata", property(unsupported))
+    result = metadata(["packet.pdf"])
+    assert result.status == "PARTIAL"
+    pdf = result.data["files"][0]
+    assert pdf["xmp"] == "UNSUPPORTED" and "Author" in pdf["fields"]

@@ -32,7 +32,7 @@ def test_escape():
     dossier = run("reviewed.invalid")
     dossier.results[0].observations.append("<script>demo</script>|foo\nbar")
     reports = render(dossier)
-    assert "<script>" not in reports["dossier.html"]
+    assert "<script>demo" not in reports["dossier.html"]
     assert r"\|foo bar" in reports["dossier.md"]
 
 
@@ -64,3 +64,38 @@ def test_batch_exit(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "ROOT", tmp_path)
     assert cli.main(["--dir", "tests/fixtures", "--include-broken", "--output-dir", "broken"]) == 1
     assert "PARTIAL" in (tmp_path / "reports/broken/dossier.md").read_text()
+
+
+@pytest.mark.parametrize("case,files,timeout,redact", [
+    ("draft.invalid", VALID, False, False),
+    ("reviewed.invalid", (*VALID, "broken.pdf"), True, True),
+    (None, ("broken.pdf",), False, True),
+    ("reviewed.invalid", (), False, False),
+    (None, ("packet.pdf",), False, True),
+])
+def test_contract(case, files, timeout, redact):
+    from recontrace.compare import validate
+    validate(json.loads(render(run(case, files, timeout), redact)["dossier.json"]))
+
+
+def test_schema_and_negative_cases():
+    from copy import deepcopy
+    from pathlib import Path
+    from jsonschema import Draft202012Validator
+    from recontrace.compare import validate
+    path = Path(__file__).resolve().parents[1] / "recontrace/dossier.schema.json"
+    Draft202012Validator.check_schema(json.loads(path.read_text(encoding="utf-8")))
+    doc = json.loads(render(run("draft.invalid", VALID), True)["dossier.json"])
+    for mutate in [
+        lambda d: d.update(extra=True),
+        lambda d: d.pop("started_utc"),
+        lambda d: d.update(status="GREEN"),
+        lambda d: d["results"].pop(),
+        lambda d: d["results"][0]["data"]["records"].pop("MX"),
+        lambda d: d["results"][3]["data"]["files"][0]["fields"].update(camera="leak"),
+        lambda d: d["results"][3]["data"]["files"][0].update(xmp="MAYBE"),
+    ]:
+        invalid = deepcopy(doc)
+        mutate(invalid)
+        with pytest.raises(ValueError):
+            validate(invalid)

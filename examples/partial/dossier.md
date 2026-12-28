@@ -1,6 +1,6 @@
 # ReconTrace / reviewed.invalid / PARTIAL
 
-SYNTHETIC / OFFLINE | 2026-12-23T12:31:46+00:00 | Values withheld
+SYNTHETIC / OFFLINE | 2026-12-27T21:05:04+00:00 | Values withheld
 
 Status measures coverage, not safety. All names, records and coordinates are artificial.
 
@@ -11,7 +11,7 @@ Status measures coverage, not safety. All names, records and coordinates are art
 | Mail | SUCCESS | Fictional non-sending domain |
 | Certificates | ERROR | Simulated timeout; coverage unknown |
 | Registration | SUCCESS | Snapshot clock, not run time |
-| Metadata | PARTIAL | 4/5 files read |
+| Metadata | PARTIAL | 5/6 files read |
 | Reputation | SKIPPED | Not evaluated in this edition |
 
 ## Fictional infrastructure
@@ -37,11 +37,12 @@ Status measures coverage, not safety. All names, records and coordinates are art
 
 | Fixture | Status | Review | Selected tags |
 | --- | --- | --- | --- |
-| card.jpg | SUCCESS | device model, software version, location | camera: [withheld]; software: [withheld]; modified: [withheld]; original: [withheld]; latitude: [withheld]; longitude: [withheld] |
-| clean.png | SUCCESS | None flagged | No selected tags |
-| note.pdf | SUCCESS | author, local path, software version, date order | Author: [withheld]; Creator: [withheld]; Producer: [withheld]; created: [withheld]; modified: [withheld] |
-| proof.tiff | SUCCESS | device model, software version | camera: [withheld]; software: [withheld]; modified: [withheld]; original: [withheld] |
-| broken.pdf | ERROR | PdfReadError | Not read |
+| card.jpg | SUCCESS | device model, software version, location | XMP: NOT_CHECKED; camera: [withheld]; software: [withheld]; modified: [withheld]; original: [withheld]; latitude: [withheld]; longitude: [withheld] |
+| clean.png | SUCCESS | None flagged | XMP: NOT_CHECKED; No selected tags |
+| note.pdf | SUCCESS | author, software version, producer, local path, date order | XMP: ABSENT; Author: [withheld]; Creator: [withheld]; Producer: [withheld]; created: [withheld]; modified: [withheld] |
+| packet.pdf | SUCCESS | author, software version, producer, XMP author, XMP producer, local path, date order | XMP: CHECKED; Author: [withheld]; Creator: [withheld]; Producer: [withheld]; created: [withheld]; modified: [withheld]; xmp_author: [withheld]; xmp_producer: [withheld]; xmp_created: [withheld]; xmp_modified: [withheld] |
+| proof.tiff | SUCCESS | device model, software version | XMP: NOT_CHECKED; camera: [withheld]; software: [withheld]; modified: [withheld]; original: [withheld] |
+| broken.pdf | ERROR | PdfReadError | XMP: NOT_CHECKED; Not read |
 
 ## Review before release
 
@@ -50,6 +51,7 @@ Status measures coverage, not safety. All names, records and coordinates are art
 | Certificates | Incomplete coverage. Do not infer absence. |
 | Metadata | Incomplete coverage. Do not infer absence. |
 | Metadata | card.jpg: review device model, software version, location before sharing. |
-| Metadata | note.pdf: review author, local path, software version, date order before sharing. |
+| Metadata | note.pdf: review author, software version, producer, local path, date order before sharing. |
+| Metadata | packet.pdf: review author, software version, producer, XMP author, XMP producer, local path, date order before sharing. |
 | Metadata | proof.tiff: review device model, software version before sharing. |
 | Metadata | broken.pdf: unreadable or unverified; no clearance. |

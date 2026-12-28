@@ -11,9 +11,10 @@ def tables(data):
             if label == "files":
                 for row in value:
                     details = "; ".join(f"{k}: {v}" for k, v in row.get("fields", {}).items())
+                    details = f"XMP: {row['xmp']}; " + (details or ("Not read" if row.get("error") else "No selected tags"))
                     files.append((row["file"], row["status"],
                                   ", ".join(row.get("flags", [])) or row.get("error", "None flagged"),
-                                  details or ("Not read" if row.get("error") else "No selected tags")))
+                                  details))
             elif isinstance(value, dict):
                 footprint.extend(("Record", k, v or "Absent") for k, v in value.items())
             elif label != "entries":

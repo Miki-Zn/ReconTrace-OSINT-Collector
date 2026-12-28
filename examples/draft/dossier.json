@@ -1,6 +1,6 @@
 {
   "subject": "draft.invalid",
-  "started_utc": "2026-12-23T12:31:46+00:00",
+  "started_utc": "2026-12-27T21:05:04+00:00",
   "results": [
     {
       "name": "Mail",
@@ -61,7 +61,7 @@
     {
       "name": "Metadata",
       "status": "SUCCESS",
-      "detail": "4/4 files read",
+      "detail": "5/5 files read",
       "data": {
         "files": [
           {
@@ -80,14 +80,16 @@
               "device model",
               "software version",
               "location"
-            ]
+            ],
+            "xmp": "NOT_CHECKED"
           },
           {
             "file": "clean.png",
             "expected_sha256": "f8b30d5f750724441876f97b1763d1951c0270738013d24e5fe2d2c8ccdb55c5",
             "status": "SUCCESS",
             "fields": {},
-            "flags": []
+            "flags": [],
+            "xmp": "NOT_CHECKED"
           },
           {
             "file": "note.pdf",
@@ -102,10 +104,38 @@
             },
             "flags": [
               "author",
-              "local path",
               "software version",
+              "producer",
+              "local path",
               "date order"
-            ]
+            ],
+            "xmp": "ABSENT"
+          },
+          {
+            "file": "packet.pdf",
+            "expected_sha256": "7979503b35c05b1744a9c9db8dfa165e438227c31eab27bee30258cc917029ac",
+            "status": "SUCCESS",
+            "fields": {
+              "Author": "C:\\Users\\Fixture-07\\Drafts",
+              "Creator": "Imaginary Editor 4.2",
+              "Producer": "Fixture Lab 1.0",
+              "created": "2025-01-10T12:00:00+00:00",
+              "modified": "2025-01-08T16:00:00+00:00",
+              "xmp_author": "Fixture Studio",
+              "xmp_producer": "Training Press 2.0",
+              "xmp_created": "2025-01-10T12:00:00Z",
+              "xmp_modified": "2025-01-11T10:00:00Z"
+            },
+            "flags": [
+              "author",
+              "software version",
+              "producer",
+              "XMP author",
+              "XMP producer",
+              "local path",
+              "date order"
+            ],
+            "xmp": "CHECKED"
           },
           {
             "file": "proof.tiff",
@@ -120,13 +150,15 @@
             "flags": [
               "device model",
               "software version"
-            ]
+            ],
+            "xmp": "NOT_CHECKED"
           }
         ]
       },
       "observations": [
         "card.jpg: review device model, software version, location before sharing.",
-        "note.pdf: review author, local path, software version, date order before sharing.",
+        "note.pdf: review author, software version, producer, local path, date order before sharing.",
+        "packet.pdf: review author, software version, producer, XMP author, XMP producer, local path, date order before sharing.",
         "proof.tiff: review device model, software version before sharing."
       ]
     },
@@ -139,7 +171,21 @@
     }
   ],
   "status": "SUCCESS",
+  "policy": {
+    "recent_days": 30,
+    "sensitive_tags": [
+      "Author",
+      "Creator",
+      "Producer",
+      "camera",
+      "software",
+      "latitude",
+      "longitude",
+      "xmp_author",
+      "xmp_producer"
+    ]
+  },
   "scope": "SYNTHETIC / OFFLINE",
-  "schema": "recontrace.training.v1",
+  "schema": "recontrace.training.v1.1",
   "redacted": false
 }

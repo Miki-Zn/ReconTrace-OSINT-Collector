@@ -24,5 +24,6 @@ class Dossier:
     started_utc: str
     results: list[CollectorResult]
     status: Status
+    policy: dict
     scope: str = "SYNTHETIC / OFFLINE"
-    schema: str = "recontrace.training.v1"
+    schema: str = "recontrace.training.v1.1"

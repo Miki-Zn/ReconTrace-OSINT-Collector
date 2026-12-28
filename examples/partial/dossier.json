@@ -1,6 +1,6 @@
 {
   "subject": "reviewed.invalid",
-  "started_utc": "2026-12-23T12:31:46+00:00",
+  "started_utc": "2026-12-27T21:05:04+00:00",
   "results": [
     {
       "name": "Mail",
@@ -44,7 +44,7 @@
     {
       "name": "Metadata",
       "status": "PARTIAL",
-      "detail": "4/5 files read",
+      "detail": "5/6 files read",
       "data": {
         "files": [
           {
@@ -63,14 +63,16 @@
               "device model",
               "software version",
               "location"
-            ]
+            ],
+            "xmp": "NOT_CHECKED"
           },
           {
             "file": "clean.png",
             "expected_sha256": "f8b30d5f750724441876f97b1763d1951c0270738013d24e5fe2d2c8ccdb55c5",
             "status": "SUCCESS",
             "fields": {},
-            "flags": []
+            "flags": [],
+            "xmp": "NOT_CHECKED"
           },
           {
             "file": "note.pdf",
@@ -85,10 +87,38 @@
             },
             "flags": [
               "author",
-              "local path",
               "software version",
+              "producer",
+              "local path",
               "date order"
-            ]
+            ],
+            "xmp": "ABSENT"
+          },
+          {
+            "file": "packet.pdf",
+            "expected_sha256": "7979503b35c05b1744a9c9db8dfa165e438227c31eab27bee30258cc917029ac",
+            "status": "SUCCESS",
+            "fields": {
+              "Author": "[withheld]",
+              "Creator": "[withheld]",
+              "Producer": "[withheld]",
+              "created": "[withheld]",
+              "modified": "[withheld]",
+              "xmp_author": "[withheld]",
+              "xmp_producer": "[withheld]",
+              "xmp_created": "[withheld]",
+              "xmp_modified": "[withheld]"
+            },
+            "flags": [
+              "author",
+              "software version",
+              "producer",
+              "XMP author",
+              "XMP producer",
+              "local path",
+              "date order"
+            ],
+            "xmp": "CHECKED"
           },
           {
             "file": "proof.tiff",
@@ -103,19 +133,22 @@
             "flags": [
               "device model",
               "software version"
-            ]
+            ],
+            "xmp": "NOT_CHECKED"
           },
           {
             "file": "broken.pdf",
             "expected_sha256": "49d614015d971108065b6ec16adee348ad8cdff19da14bcc9d9332dafbc946eb",
             "status": "ERROR",
+            "xmp": "NOT_CHECKED",
             "error": "PdfReadError"
           }
         ]
       },
       "observations": [
         "card.jpg: review device model, software version, location before sharing.",
-        "note.pdf: review author, local path, software version, date order before sharing.",
+        "note.pdf: review author, software version, producer, local path, date order before sharing.",
+        "packet.pdf: review author, software version, producer, XMP author, XMP producer, local path, date order before sharing.",
         "proof.tiff: review device model, software version before sharing.",
         "broken.pdf: unreadable or unverified; no clearance."
       ]
@@ -129,7 +162,21 @@
     }
   ],
   "status": "PARTIAL",
+  "policy": {
+    "recent_days": 30,
+    "sensitive_tags": [
+      "Author",
+      "Creator",
+      "Producer",
+      "camera",
+      "software",
+      "latitude",
+      "longitude",
+      "xmp_author",
+      "xmp_producer"
+    ]
+  },
   "scope": "SYNTHETIC / OFFLINE",
-  "schema": "recontrace.training.v1",
+  "schema": "recontrace.training.v1.1",
   "redacted": true
 }

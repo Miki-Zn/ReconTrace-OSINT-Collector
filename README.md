@@ -1,87 +1,116 @@
 # ReconTrace-OSINT-Collector
 
-An offline Python laboratory for evaluating evidence quality, collector isolation, and accidental metadata disclosure.
+Offline Python laboratory for evaluating evidence quality, collector isolation, snapshot diffs, and accidental metadata disclosure.
 
-`ReconTrace-OSINT-Collector` is a deterministic training edition (`v1.0.0`) designed for defensive reviews of owned or authorized materials. It performs no network calls, accepts no live targets, and generates JSON, Markdown, and standalone HTML dossiers from local fixtures.
+`v1.1.0` runs completely offline with zero network calls, zero API keys, and deterministic outputs (`JSON`, `Markdown`, and standalone `HTML`) generated from local fixtures.
 
-## Highlights
+## Visual Overview
 
-- **Zero-network architecture:** No HTTP clients, live lookups, retries, rate limits, or API keys.
-- **Isolated collectors:** Mail (authored `.invalid` cards), Certificates (fictional labels, case/wildcard variants, optional simulated timeout), Registration (snapshot-relative age), Metadata (`Pillow` and `pypdf` in-memory parsing), and Reputation (always `SKIPPED`).
-- **Explicit outcome semantics:** `SUCCESS`, `PARTIAL`, and `ERROR` statuses with per-row authority, plus `--redact` for withholding selected file tag values in outputs without mutating source files.
-- **Reproducible fixtures:** Fixed SHA-256 integrity checks in `recontrace/fixtures.py` and deterministic CLI exit codes (`0` complete, `1` incomplete with reports written, `2` usage/output error).
+- **Dossier** ([examples/draft/dossier.html](examples/draft/dossier.html)) — collector coverage, processing path, and date order.
+  ![Dossier with two metadata sources](examples/dossier.png)
+- **Comparison** ([examples/diff.html](examples/diff.html)) — missing coverage is not treated as deletion.
+  ![Changes across two synthetic exercises](examples/comparison.png)
+
+> To inspect the bundled examples with no setup, open `START_HERE.html` locally.
+
+## Key Capabilities
+
+- **Zero-network architecture:** No HTTP clients, live lookups, retries, rate limits, or external schema fetches.
+- **Isolated collectors:** Mail (authored `.invalid` cards), Certificates (case/wildcard variants with optional simulated timeout), Registration (snapshot-relative age), Metadata (`Pillow` & `pypdf` in memory), and Reputation (always `SKIPPED`).
+- **Snapshot diffing & schema validation:** Compare local runs chronologically with `--diff`, validate outputs against `recontrace/dossier.schema.json` (JSON Schema 2020-12), and mask sensitive values across all formats with `--redact`.
+- **Standalone HTML UI:** Client-side filtering runs via a hash-authorized inline script (no server required); tables remain readable with scripts disabled.
+- **Deterministic status & exit semantics:** `SUCCESS`, `PARTIAL`, and `ERROR` with per-row authority, plus CLI exit codes `0` (complete), `1` (incomplete, reports written), and `2` (usage or output error).
 
 ## Quick Start
 
-### 1. View bundled examples (no setup required)
+### 1. Requirements & Install
 
-Open `START_HERE.html` after extracting the project, or inspect the prebuilt dossiers under `examples/draft/` and `examples/partial/`.
-
-### 2. Install dependencies
-
-Requires **Python 3.11+** with `Pillow`, `pypdf`, and `pytest`:
+Requires **Python 3.11+** with `Pillow`, `pypdf`, `jsonschema` (for `--list` and `--diff`), and `pytest` (for tests):
 
 ```bash
 python3 -m pip install -r requirements.txt pytest
 ```
 
-If you work in an air-gapped environment with a local wheel directory:
+For air-gapped setups with a local wheel directory (wheels are not bundled):
 
 ```bash
 python3 -m pip install --no-index --find-links ./wheelhouse -r requirements.txt
 ```
 
-### 3. Run the CLI
+### 2. Run the CLI
 
-Run commands from the repository root (use forward slashes in paths):
+Run from the repository root using forward slashes (including on Windows). Each `--output-dir` creates a new folder under `reports/` (or a UTC-based name if omitted) and never reuses existing folders.
 
 ```bash
+# Single scenario / file / full fixture set
 python3 -m recontrace --domain reviewed.invalid
 python3 -m recontrace --file tests/fixtures/note.pdf
 python3 -m recontrace --dir tests/fixtures
 python3 -m recontrace --domain draft.invalid --file tests/fixtures/card.jpg
+
+# Build two snapshots and compare them
 python3 -m recontrace --domain draft.invalid --dir tests/fixtures --output-dir draft
 python3 -m recontrace --domain reviewed.invalid --dir tests/fixtures --simulate-timeout --include-broken --redact --output-dir partial
+python3 -m recontrace --list
+python3 -m recontrace --diff draft partial --output-dir comparison
 ```
 
-Each run writes to a new subfolder under `reports/` (using a UTC timestamp if `--output-dir` is omitted) and never reuses existing folders.
-
-### 4. Run tests
+### 3. Run Tests
 
 ```bash
 python3 -m pytest -q
 ```
 
-## How Evidence Is Modeled
+**Important CLI notes:**
+- Directory mode reads only the five known intact fixtures and ignores newly added files.
+- `--include-broken` adds the intentional negative test failure (`broken.pdf`).
+- `--redact` hides selected file tag values in all outputs without modifying source files (domain cards, fixture names, hashes, and flags remain visible).
 
-| Collector | Input | Failure & Edge-Case Behavior |
+## Architecture & Collectors
+
+| Component | Evidence | Failure Handling |
 | --- | --- | --- |
-| Mail | Authored `A`, `AAAA`, `MX`, `NS`, `TXT`, and `DMARC` cards | Descriptive policy labels; not RFC validation |
-| Certificates | Fictional labels (duplicates, casing, wildcards) | Optional immediate simulated timeout; `ERROR` != absent |
-| Registration | Authored dates and registry fields | Age computed against snapshot date, not wall clock |
-| Metadata | Checked fixture bytes read in memory | Per-file errors; intact files still report |
-| Reputation | Not evaluated | Always `SKIPPED` |
+| **Mail** | Authored `A`, `AAAA`, `MX`, `NS`, `TXT`, and `DMARC` cards (non-sending) | Descriptive policy labels, not RFC validation |
+| **Certificates** | Fictional labels with duplicates, case, and wildcard notation | Optional immediate simulated timeout; `ERROR` ≠ absent |
+| **Registration** | Authored dates and registry fields | Age uses the stated snapshot date, not wall-clock time |
+| **Metadata** | `Pillow` and `pypdf` read checked fixture bytes in memory | Per-file errors; intact files survive |
+| **Reputation** | Not evaluated | Always `SKIPPED` |
 
-Directory mode reads only the four known intact fixtures—it does not enumerate arbitrary files added to the folder.
+A skipped source does not lower coverage. A mix of failed and successful work produces `PARTIAL`; if nothing requested succeeds, the result is `ERROR`.
+
+## Snapshot Workflow & Review Policy
+
+- **Listing & diffing:** `--list` shows local snapshot labels under `reports/`. Pass two labels (not paths) to `--diff` in chronological order and open `reports/comparison/diff.html` or `diff.json`.
+- **Diff rules:** A newly selected file counts as one addition. Missing collectors, unsupported XMP, and file errors never imply removals. If either snapshot is redacted, tag values are hidden on both sides, and already-masked fields are not compared for equality. Identical runs at different times produce no changes.
+- **Schema safety:** The comparison reader supports the current training schema and legacy `v1` snapshots (with unknown policy / unchecked XMP), while rejecting redirected paths and documents over 512 KiB.
+- **Policy configuration:** Edit `recontrace/policy.json` before a run (`recent_days`: exclusive threshold `1`–`365`; `sensitive_tags`: labels listed in `policy.py`). Each dossier records its profile; disabling a label does not remove tags, weaken masking, or disable path/date-order checks.
+- **PDF Info vs. XMP:** Both stay separate. XMP states are `CHECKED` (at least one supported field decoded), `ABSENT` (no XMP packet), `UNSUPPORTED` (no usable supported fields or decode error), and `NOT_CHECKED` (images, unreadable files, or legacy runs).
+- **Date timelines:** `packet.pdf` contrasts two date sequences; each pair is ordered independently with no common scale or EXIF timezone.
 
 ## Sample Output
 
-Excerpt from `examples/draft/dossier.md`:
+Excerpt from [examples/draft/dossier.md](examples/draft/dossier.md):
 
-- **DNS / Mail / Certs:** `A` -> `192.0.2.10`, `DMARC` -> `absent`, certs -> `preview.draft.invalid`, `www.draft.invalid`.
-- **Media metadata:** `card.jpg` (`SUCCESS`: camera/software tags, timestamps, test GPS coordinates `-0.01`, `-0.02`); `clean.png` (`SUCCESS`: no flagged tags).
+| Source | Field | Value |
+| --- | --- | --- |
+| Record | A | `192.0.2.10` |
+| Mail | DMARC | `absent` |
+| Certificates | labels | `preview.draft.invalid`, `www.draft.invalid` |
 
-Interpretation notes:
-- Compare against `examples/partial/dossier.md` to see how missing collector evidence differs from confirmed absence.
-- Reversed EXIF dates warrant checking edit history, not assuming tampering.
-- Absence of selected EXIF fields does not prove all private data is gone; document bodies, attachments, XMP, and hidden revisions are out of scope.
+| Fixture | Status | Review | Selected tags |
+| --- | --- | --- | --- |
+| `card.jpg` | `SUCCESS` | device model, software version, location | `camera: ExampleCam-Z; software: MockStudio 8.0; modified: 2025:01:09 10:11:12; original: 2025:01:09 10:10:00; latitude: -0.01; longitude: -0.02` |
+| `clean.png` | `SUCCESS` | None flagged | No selected tags |
 
-## Reproducibility & Fixtures
+Compare with [examples/partial/dossier.md](examples/partial/dossier.md): missing certificate evidence does not prove certificates are absent; reversed dates warrant checking edit history rather than assuming tampering; missing selected EXIF fields cannot prove all private data has been removed. Document bodies, attachments, image XMP, and hidden revisions are outside this lab's scope.
 
-- Fixture generation lives in `tools/make_fixtures.py` (for a separate comparison set in an empty folder: `python3 tools/make_fixtures.py comparison`).
-- Keep shipped fixtures intact: SHA-256 digests in `recontrace/fixtures.py` verify integrity, not cryptographic signatures.
-- `tests/fixtures/broken.pdf` is intentionally truncated as a negative test case.
+## Reproducibility
+
+- Fixtures contain no personal documents or photographs; GPS values are synthetic test inputs.
+- Source generator: `tools/make_fixtures.py` (generate a separate comparison set in an empty folder with `python3 tools/make_fixtures.py comparison`).
+- Do not overwrite shipped fixtures: binary output may vary across library versions. `recontrace/fixtures.py` stores fixed SHA-256 digests as integrity checks (not cryptographic signatures).
+- `tests/fixtures/broken.pdf` is intentionally truncated as a negative test case. Timestamps vary between runs.
 
 ## Scope & Disclaimer
 
-For educational and defensive review only. `.invalid` domains select training scenarios rather than real destinations, and no finding constitutes an allegation or safety guarantee.
+This is a fictional training exercise for defensive reviews of material you own or are authorized to examine. It does not collect public data or accept arbitrary targets or documents. `.invalid` labels select lessons, not real destinations. No finding is an allegation, and `SUCCESS` measures processing rather than safety.

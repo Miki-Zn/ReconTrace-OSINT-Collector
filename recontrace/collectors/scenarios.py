@@ -35,10 +35,10 @@ def certificates(case, timeout):
                            {"entries": entries, "labels": names}, notes)
 
 
-def registration(case):
+def registration(case, recent_days):
     created = date(2025, 1, 10) if case == CASES[0] else date(2023, 5, 2)
     age = (AS_OF - created).days
     return CollectorResult("Registration", Status.SUCCESS, "Snapshot clock, not run time", {
         "registrar": "Mock Registry", "created": created.isoformat(),
         "expires": "2027-01-10", "status": "ok", "as_of": AS_OF.isoformat(), "age_days": age,
-    }, ["Recent registration in this exercise is not evidence of abuse."] if age < 30 else [])
+    }, ["Recent registration in this exercise is not evidence of abuse."] if age < recent_days else [])

@@ -17,11 +17,11 @@ class LocalLinks(HTMLParser):
         self.links = []
 
     def handle_starttag(self, tag, attrs):
-        assert tag not in ("script", "iframe", "embed", "object", "base", "form")
+        assert tag not in ("iframe", "embed", "object", "base", "form")
         for key, value in attrs:
             assert not key.startswith("on")
             if key in ("href", "src"):
-                assert value in {"README.md", *(
+                assert value in {"README.md", "examples/diff.html", "examples/diff.json", *(
                     f"examples/{case}/dossier.{ext}" for case in ("draft", "partial")
                     for ext in ("json", "md", "html")
                 )}
@@ -32,7 +32,7 @@ class LocalLinks(HTMLParser):
 def test_landing_page_links():
     page = LocalLinks()
     page.feed((ROOT / "START_HERE.html").read_text(encoding="utf-8"))
-    assert len(set(page.links)) == 7
+    assert len(set(page.links)) == 9
 
 
 @pytest.mark.parametrize("name,case,trouble", [

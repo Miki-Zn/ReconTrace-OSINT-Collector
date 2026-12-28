@@ -1,0 +1,745 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "enum": [
+        "Fixture review",
+        "draft.invalid",
+        "reviewed.invalid"
+      ]
+    },
+    "started_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "\\+00:00$"
+    },
+    "scope": {
+      "enum": [
+        "SYNTHETIC / OFFLINE"
+      ]
+    },
+    "schema": {
+      "enum": [
+        "recontrace.training.v1.1"
+      ]
+    },
+    "redacted": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "SUCCESS",
+        "PARTIAL",
+        "ERROR"
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "recent_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "sensitive_tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "Author",
+              "Creator",
+              "Producer",
+              "camera",
+              "software",
+              "latitude",
+              "longitude",
+              "xmp_author",
+              "xmp_producer"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "recent_days",
+        "sensitive_tags"
+      ],
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "enum": [
+                "Mail"
+              ]
+            },
+            "status": {
+              "enum": [
+                "SUCCESS",
+                "SKIPPED",
+                "ERROR"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "data": {}
+          },
+          "required": [
+            "name",
+            "status",
+            "detail",
+            "observations",
+            "data"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "SKIPPED",
+                  "ERROR"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/Mail"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "enum": [
+                "Certificates"
+              ]
+            },
+            "status": {
+              "enum": [
+                "SUCCESS",
+                "SKIPPED",
+                "ERROR"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "data": {}
+          },
+          "required": [
+            "name",
+            "status",
+            "detail",
+            "observations",
+            "data"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "SKIPPED",
+                  "ERROR"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/Certificates"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "enum": [
+                "Registration"
+              ]
+            },
+            "status": {
+              "enum": [
+                "SUCCESS",
+                "SKIPPED",
+                "ERROR"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "data": {}
+          },
+          "required": [
+            "name",
+            "status",
+            "detail",
+            "observations",
+            "data"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "SKIPPED",
+                  "ERROR"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/Registration"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "enum": [
+                "Metadata"
+              ]
+            },
+            "status": {
+              "enum": [
+                "SUCCESS",
+                "PARTIAL",
+                "ERROR",
+                "SKIPPED"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "data": {}
+          },
+          "required": [
+            "name",
+            "status",
+            "detail",
+            "observations",
+            "data"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "SUCCESS",
+                  "PARTIAL"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/Metadata"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {},
+                    "required": [],
+                    "additionalProperties": false
+                  },
+                  {
+                    "$ref": "#/$defs/Metadata"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "enum": [
+                "Reputation"
+              ]
+            },
+            "status": {
+              "enum": [
+                "SKIPPED"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "name",
+            "status",
+            "detail",
+            "observations",
+            "data"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "subject",
+    "started_utc",
+    "scope",
+    "schema",
+    "redacted",
+    "status",
+    "policy",
+    "results"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "fields": {
+      "type": "object",
+      "properties": {
+        "camera": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original": {
+          "type": "string",
+          "minLength": 1
+        },
+        "software": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modified": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Producer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xmp_author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xmp_producer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xmp_created": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xmp_modified": {
+          "type": "string",
+          "minLength": 1
+        },
+        "latitude": {
+          "oneOf": [
+            {
+              "enum": [
+                "[withheld]"
+              ]
+            },
+            {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            }
+          ]
+        },
+        "longitude": {
+          "oneOf": [
+            {
+              "enum": [
+                "[withheld]"
+              ]
+            },
+            {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "file": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "enum": [
+                "card.jpg",
+                "clean.png",
+                "note.pdf",
+                "packet.pdf",
+                "proof.tiff",
+                "broken.pdf"
+              ]
+            },
+            "expected_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "status": {
+              "enum": [
+                "SUCCESS"
+              ]
+            },
+            "fields": {
+              "$ref": "#/$defs/fields"
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "xmp": {
+              "enum": [
+                "CHECKED",
+                "UNSUPPORTED",
+                "NOT_CHECKED",
+                "ABSENT"
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "expected_sha256",
+            "status",
+            "fields",
+            "flags",
+            "xmp"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "enum": [
+                "card.jpg",
+                "clean.png",
+                "note.pdf",
+                "packet.pdf",
+                "proof.tiff",
+                "broken.pdf"
+              ]
+            },
+            "expected_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "status": {
+              "enum": [
+                "ERROR"
+              ]
+            },
+            "error": {
+              "type": "string",
+              "minLength": 1
+            },
+            "xmp": {
+              "enum": [
+                "NOT_CHECKED"
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "expected_sha256",
+            "status",
+            "error",
+            "xmp"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Mail": {
+      "type": "object",
+      "properties": {
+        "records": {
+          "type": "object",
+          "properties": {
+            "A": {
+              "type": "string",
+              "minLength": 1
+            },
+            "AAAA": {
+              "type": "string",
+              "minLength": 1
+            },
+            "NS": {
+              "type": "string",
+              "minLength": 1
+            },
+            "MX": {
+              "type": "string",
+              "minLength": 1
+            },
+            "TXT": {
+              "type": "string",
+              "minLength": 1
+            },
+            "DMARC": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "A",
+            "AAAA",
+            "NS",
+            "MX",
+            "TXT",
+            "DMARC"
+          ],
+          "additionalProperties": false
+        },
+        "SPF": {
+          "type": "string",
+          "minLength": 1
+        },
+        "DMARC": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "records",
+        "SPF",
+        "DMARC"
+      ],
+      "additionalProperties": false
+    },
+    "Certificates": {
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "entries",
+        "labels"
+      ],
+      "additionalProperties": false
+    },
+    "Registration": {
+      "type": "object",
+      "properties": {
+        "registrar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created": {
+          "type": "string",
+          "format": "date"
+        },
+        "expires": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "age_days": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "registrar",
+        "created",
+        "expires",
+        "status",
+        "as_of",
+        "age_days"
+      ],
+      "additionalProperties": false
+    },
+    "Metadata": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/file"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "if": {
+    "properties": {
+      "redacted": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "results": {
+        "items": {
+          "properties": {
+            "data": {
+              "properties": {
+                "files": {
+                  "items": {
+                    "properties": {
+                      "fields": {
+                        "additionalProperties": {
+                          "const": "[withheld]"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

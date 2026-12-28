@@ -1,14 +1,16 @@
 """Build a new set of artificial calibration files in an empty directory."""
+from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 import sys
 
 from PIL import Image, ImageDraw, TiffImagePlugin
 from pypdf import PdfWriter
+from pypdf.xmp import XmpInformation
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject as Name
 
 
-def document(dest):
+def document(dest, xmp=False):
     writer = PdfWriter()
     page = writer.add_blank_page(width=480, height=240)
     font = DictionaryObject({
@@ -31,6 +33,13 @@ def document(dest):
         "/Creator": "Imaginary Editor 4.2", "/Producer": "Fixture Lab 1.0",
         "/CreationDate": "D:20250110120000Z", "/ModDate": "D:20250108160000Z",
     })
+    if xmp:
+        packet = XmpInformation.create()
+        packet.dc_creator = ["Fixture Studio"]
+        packet.pdf_producer = "Training Press 2.0"
+        packet.xmp_create_date = datetime(2025, 1, 10, 12, tzinfo=timezone.utc)
+        packet.xmp_modify_date = datetime(2025, 1, 11, 10, tzinfo=timezone.utc)
+        writer.xmp_metadata = packet
     with dest.open("xb") as f:
         writer.write(f)
 
@@ -63,6 +72,7 @@ def main():
     directory = Path(sys.argv[1])
     directory.mkdir(exist_ok=False)
     document(directory / "note.pdf")
+    document(directory / "packet.pdf", xmp=True)
     for name in ("card.jpg", "proof.tiff", "clean.png"):
         calibration_card(directory / name, name == "card.jpg")
     (directory / "broken.pdf").write_bytes(b"SYNTHETIC: truncated fixture\n")
