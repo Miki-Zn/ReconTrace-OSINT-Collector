@@ -25,6 +25,9 @@ def tables(data):
         yield "Fictional infrastructure", ("Source", "Field", "Value"), footprint
     if files:
         yield "File metadata", ("Fixture", "Status", "Review", "Selected tags"), files
+        yield "Fixture integrity", ("Fixture", "Expected SHA-256"), [
+            (r["file"], r["expected_sha256"]) for r in modules[3]["data"]["files"]
+        ]
     if observations:
         yield "Review before release", ("Source", "Observation"), observations
 

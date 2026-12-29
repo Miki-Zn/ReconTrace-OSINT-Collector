@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recontrace-osint-collector"
+dynamic = ["version"]
+description = "Offline evidence review and snapshot comparison with fictional fixtures"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["Pillow>=11.3,<14", "pypdf>=6.21,<7", "jsonschema>=4.23,<5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10"]
+
+[project.scripts]
+recontrace = "recontrace.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "recontrace.__version__"}
+
+[tool.setuptools]
+packages = ["recontrace", "recontrace.collectors", "recontrace.exporters", "recontrace.samples"]
+package-dir = {"recontrace.samples" = "tests/fixtures"}
+
+[tool.setuptools.package-data]
+recontrace = ["policy.json", "dossier.schema.json"]
+"recontrace.exporters" = ["view.css"]
+"recontrace.samples" = ["*.pdf", "*.jpg", "*.png", "*.tiff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

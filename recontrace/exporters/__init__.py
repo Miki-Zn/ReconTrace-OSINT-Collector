@@ -2,6 +2,7 @@
 from dataclasses import asdict
 import json
 
+from ..masking import mask_files
 from .markdown_exporter import markdown
 from .html_exporter import html_report
 
@@ -10,10 +11,7 @@ def snapshot(dossier, redact=False):
     data = asdict(dossier)
     data["redacted"] = redact
     if redact:
-        for result in data["results"]:
-            for row in result["data"].get("files", []):
-                if "fields" in row:
-                    row["fields"] = dict.fromkeys(row["fields"], "[withheld]")
+        mask_files(data)
     return data
 
 

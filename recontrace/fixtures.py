@@ -5,6 +5,9 @@ import stat
 
 ROOT = Path(__file__).absolute().parents[1]
 FOLDER = "tests/fixtures"
+PACKAGED = Path(__file__).absolute().parent / "samples"
+SAMPLES = PACKAGED if PACKAGED.is_dir() else ROOT / FOLDER
+MAX_SAMPLE = 64 * 1024
 DIGESTS = {
     "broken.pdf": "49d614015d971108065b6ec16adee348ad8cdff19da14bcc9d9332dafbc946eb",
     "card.jpg": "b6d54ead06a91b7d682257d9a6e00e944ce867bebbbcacda4dc5c5d3823e55c7",
@@ -24,14 +27,14 @@ def redirected(path):
 def sample(name):
     if name not in DIGESTS:
         raise ValueError("Unknown fixture")
-    file = ROOT / FOLDER / name
-    for part in (ROOT / "tests", file.parent, file):
+    file = SAMPLES / name
+    for part in (SAMPLES.parent, SAMPLES, file):
         if redirected(part):
             raise ValueError("Redirected fixture")
-    if not file.is_file() or file.stat().st_size > 65536:
+    if not file.is_file() or file.stat().st_size > MAX_SAMPLE:
         raise ValueError("Unexpected file")
     with file.open("rb") as src:
-        body = src.read(65537)
-    if sha256(body).hexdigest() != DIGESTS[name]:
+        body = src.read(MAX_SAMPLE + 1)
+    if len(body) > MAX_SAMPLE or sha256(body).hexdigest() != DIGESTS[name]:
         raise ValueError("Fixture integrity check failed")
     return body

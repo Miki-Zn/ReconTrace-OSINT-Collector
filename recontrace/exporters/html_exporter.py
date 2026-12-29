@@ -5,6 +5,7 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 
+from .. import __version__
 from .sections import LIMIT, tables
 
 STYLE = Path(__file__).with_name("view.css").read_text(encoding="utf-8")
@@ -22,7 +23,8 @@ function filter(){
 }
 search.addEventListener('input',filter);
 menu.addEventListener('change',filter);
-filter();"""
+filter();
+document.querySelector(".tools").hidden=false;"""
 HASH = b64encode(sha256(FILTER.encode()).digest()).decode()
 STATES = ("SUCCESS", "PARTIAL", "ERROR", "SKIPPED")
 KINDS = ("Status", "Changed", "Added", "Removed", "Masked", "Unknown")
@@ -65,10 +67,10 @@ def page(title, intro, top, body, diff=False):
 <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
 <g fill="none" stroke="#78e6cf" stroke-width="2.5"><circle cx="14" cy="14" r="11"/>
 <circle cx="14" cy="14" r="5"/><path d="M22 22L30 30M14 0V8M0 14H8"/></g></svg>
-ReconTrace</div><small>SYNTHETIC / OFFLINE</small></div></header>
+ReconTrace <span class="release">v{__version__}</span></div><small>SYNTHETIC / OFFLINE</small></div></header>
 <main><div class="eyebrow">{'SNAPSHOT COMPARISON' if diff else 'RELEASE REVIEW'}</div>
 {intro}{top}
-<div class="tools"><input type="search" aria-label="Filter table rows" placeholder="Filter table rows...">
+<div class="tools" hidden><input type="search" aria-label="Filter table rows" placeholder="Filter table rows...">
 <select aria-label="Row category"><option value="">All rows</option>{options}</select>
 <output aria-live="polite"></output></div>
 {body}<footer>{LIMIT} Filters affect tables only.</footer></main>
@@ -76,12 +78,14 @@ ReconTrace</div><small>SYNTHETIC / OFFLINE</small></div></header>
 """
 
 
-def flow(compact=False):
+def flow(compact=False, diff=False):
     layout = "compact" if compact else "wide"
     bounds = "0 0 490 108" if compact else "0 0 1020 52"
+    stages = (("Read snapshots", "Check schema", "Compare fields", "Local exports") if diff else
+              ("Fixture selection", "Integrity check", "Evidence review", "Local exports"))
     parts = [f'<div class="scroll"><svg class="flow {layout}" viewBox="{bounds}" role="img" '
-             'aria-label="Pipeline: fixtures, verification, review and export">']
-    for i, stage in enumerate(("Fixture selection", "Integrity check", "Evidence review", "Local exports")):
+             f'aria-label="Pipeline: {", ".join(stages)}">']
+    for i, stage in enumerate(stages):
         x = (i % 2 if compact else i) * 264
         parts.append(f'<g transform="translate(0 {56 if compact and i >= 2 else 0})">')
         parts.append(f'<rect x="{x}" y="3" width="226" height="46" rx="8" fill="#e1eeef"/>'
@@ -149,7 +153,8 @@ def comparison_html(diff):
     rows = diff["changes"]
     counts = Counter(row[0] for row in rows)
     top += cards(counts, ("Status", "Changed", "Masked", "Unknown"))
-    top += f'<p>Added: {counts["Added"]} &nbsp; / &nbsp; Removed: {counts["Removed"]}</p>'
+    top += flow(diff=True) + flow(True, True)
+    top += f'<p>{len(rows)} differences &middot; Added: {counts["Added"]} &middot; Removed: {counts["Removed"]}</p>'
     if diff["mask_values"]:
         top += '<div class="note">Redaction applies to both sides. Masked does not imply a value changed.</div>'
     if diff["runs"][0]["subject"] != diff["runs"][1]["subject"]:
@@ -157,4 +162,9 @@ def comparison_html(diff):
     body = table("Differences", ("Category", "Field", "Before", "After"), rows, True)
     if not rows:
         body = "<section class=\"title\">No comparable changes found.</section>"
+    for side, run in zip(("Before", "After"), diff["runs"]):
+        manifest = [(r["file"], ", ".join(r.get("flags", [])) or "-", r["expected_sha256"])
+                    for r in run["fixtures"]]
+        if manifest:
+            body += table(side + " / fixture inventory", ("Fixture", "Flags", "Expected SHA-256"), manifest)
     return page("Compare", intro, top, body, True)

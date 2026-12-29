@@ -21,7 +21,7 @@
     },
     "schema": {
       "enum": [
-        "recontrace.training.v1.1"
+        "recontrace.training.v1.2"
       ]
     },
     "redacted": {
@@ -376,6 +376,21 @@
           "additionalProperties": false
         }
       ]
+    },
+    "schema_version": {
+      "const": "1.2"
+    },
+    "package_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "python_version": {
+      "type": "string",
+      "pattern": "^3\\.[0-9]+\\.[0-9]+$"
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
     }
   },
   "required": [
@@ -386,7 +401,11 @@
     "redacted",
     "status",
     "policy",
-    "results"
+    "results",
+    "schema_version",
+    "package_version",
+    "python_version",
+    "policy_sha256"
   ],
   "additionalProperties": false,
   "$defs": {

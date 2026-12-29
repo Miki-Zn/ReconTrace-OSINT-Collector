@@ -1,5 +1,9 @@
+import sys
+
 from dataclasses import dataclass, field
 from enum import StrEnum
+
+from . import __version__
 
 
 class Status(StrEnum):
@@ -25,5 +29,9 @@ class Dossier:
     results: list[CollectorResult]
     status: Status
     policy: dict
+    policy_sha256: str
+    schema_version: str = "1.2"
+    package_version: str = __version__
+    python_version: str = sys.version.split()[0]
     scope: str = "SYNTHETIC / OFFLINE"
-    schema: str = "recontrace.training.v1.1"
+    schema: str = "recontrace.training.v1.2"

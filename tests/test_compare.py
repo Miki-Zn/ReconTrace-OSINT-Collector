@@ -65,7 +65,7 @@ def test_bad_policy(limit, tags):
 
 def test_policy(monkeypatch):
     import recontrace.pipeline as pipeline
-    monkeypatch.setattr(pipeline, "load", lambda: {"recent_days": 5, "sensitive_tags": ["camera"]})
+    monkeypatch.setattr(pipeline, "read_policy", lambda: ({"recent_days": 5, "sensitive_tags": ["camera"]}, "0" * 64))
     results = run("draft.invalid", ("card.jpg",)).results
     assert not results[2].observations
     assert results[3].data["files"][0]["flags"] == ["device model"]

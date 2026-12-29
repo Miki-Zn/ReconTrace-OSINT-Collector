@@ -1,6 +1,9 @@
 """Small, closed vocabulary. A policy never changes collection or masking."""
 import json
+from hashlib import sha256
 from pathlib import Path
+
+PATH = Path(__file__).with_name("policy.json")
 
 TAGS = {
     "Author": "author", "Creator": "software version", "Producer": "producer",
@@ -22,8 +25,13 @@ def validate(config):
     return config
 
 
+def read_policy():
+    body = PATH.read_bytes()
+    return validate(json.loads(body.decode("utf-8"))), sha256(body).hexdigest()
+
+
 def load():
-    return validate(json.loads(Path(__file__).with_name("policy.json").read_text(encoding="utf-8")))
+    return read_policy()[0]
 
 
 def sensitive(fields, policy):

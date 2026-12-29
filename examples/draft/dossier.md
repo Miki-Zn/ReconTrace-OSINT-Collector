@@ -1,6 +1,6 @@
 # ReconTrace / draft.invalid / SUCCESS
 
-SYNTHETIC / OFFLINE | 2026-12-27T21:05:04+00:00 | Fixture values shown
+SYNTHETIC / OFFLINE | 2026-12-29T12:35:30+00:00 | Fixture values shown
 
 Status measures coverage, not safety. All names, records and coordinates are artificial.
 
@@ -43,6 +43,16 @@ Status measures coverage, not safety. All names, records and coordinates are art
 | note.pdf | SUCCESS | author, software version, producer, local path, date order | XMP: ABSENT; Author: C:\\Users\\Fixture-07\\Drafts; Creator: Imaginary Editor 4.2; Producer: Fixture Lab 1.0; created: 2025-01-10T12:00:00+00:00; modified: 2025-01-08T16:00:00+00:00 |
 | packet.pdf | SUCCESS | author, software version, producer, XMP author, XMP producer, local path, date order | XMP: CHECKED; Author: C:\\Users\\Fixture-07\\Drafts; Creator: Imaginary Editor 4.2; Producer: Fixture Lab 1.0; created: 2025-01-10T12:00:00+00:00; modified: 2025-01-08T16:00:00+00:00; xmp_author: Fixture Studio; xmp_producer: Training Press 2.0; xmp_created: 2025-01-10T12:00:00Z; xmp_modified: 2025-01-11T10:00:00Z |
 | proof.tiff | SUCCESS | device model, software version | XMP: NOT_CHECKED; camera: ExampleCam-Z; software: MockStudio 8.0; modified: 2025:01:09 10:11:12; original: 2025:01:09 10:10:00 |
+
+## Fixture integrity
+
+| Fixture | Expected SHA-256 |
+| --- | --- |
+| card.jpg | b6d54ead06a91b7d682257d9a6e00e944ce867bebbbcacda4dc5c5d3823e55c7 |
+| clean.png | f8b30d5f750724441876f97b1763d1951c0270738013d24e5fe2d2c8ccdb55c5 |
+| note.pdf | 9c5752c9def5f2822ce05c802161c7d8cf1ba89a69278dbb20bc3bbb220eb386 |
+| packet.pdf | 7979503b35c05b1744a9c9db8dfa165e438227c31eab27bee30258cc917029ac |
+| proof.tiff | 664652063339be800b2278cd63c8f383f706136a3bf9397ac098302c9e485a5c |
 
 ## Review before release
 

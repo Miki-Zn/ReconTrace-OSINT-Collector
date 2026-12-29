@@ -3,15 +3,23 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-from .fixtures import ROOT, redirected
+from .fixtures import redirected
+from .masking import WITHHELD
+
+ROOT = Path(".")
 
 LIMIT = 512 * 1024
 MISSING = object()
 
 
-def validate(data):
+def validate(data, *, previous=False):
     from jsonschema import Draft202012Validator, FormatChecker
     schema = json.loads(Path(__file__).with_name("dossier.schema.json").read_text(encoding="utf-8"))
+    if previous:
+        for field in ("policy_sha256", "schema_version", "package_version", "python_version"):
+            del schema["properties"][field]
+            schema["required"].remove(field)
+        schema["properties"]["schema"]["enum"] = ["recontrace.training.v1.1"]
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     if not validator.is_valid(data):
         raise ValueError("Invalid training dossier")
@@ -30,7 +38,7 @@ def normalize(data):
         data["policy"] = {"recent_days": 30, "sensitive_tags": []}
         for row in data["results"][3]["data"].get("files", []):
             row["xmp"] = "NOT_CHECKED"
-    validate(data)
+    validate(data, previous=data.get("schema") == "recontrace.training.v1.1")
     if legacy:
         data["policy"] = None  # No profile was recorded.
     return data
@@ -41,13 +49,24 @@ def read_report(name):
     root = ROOT / "reports"
     folder = root / label(name)
     path = folder / "dossier.json"
-    if any(redirected(p) for p in (root, folder, path)) or not path.is_file():
-        raise ValueError("Not a local report")
+    for part in (root, folder, path):
+        try:
+            if redirected(part):
+                raise ValueError(f"Redirected path refused for snapshot '{name}'")
+        except (FileNotFoundError, NotADirectoryError):
+            if part == root:
+                raise ValueError("Missing reports/ directory") from None
+            raise ValueError(f"Snapshot '{name}' not found") from None
+    if not path.is_file():
+        raise ValueError(f"Snapshot '{name}' is not a regular file")
     with path.open("rb") as src:
         body = src.read(LIMIT + 1)
     if len(body) > LIMIT:
-        raise ValueError("Too large")
-    return normalize(json.loads(body.decode("utf-8")))
+        raise ValueError(f"Snapshot '{name}' exceeds 512 KiB")
+    try:
+        return normalize(json.loads(body.decode("utf-8")))
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError):
+        raise ValueError(f"Snapshot '{name}' failed JSON/schema validation") from None
 
 
 def flatten(value, prefix=""):
@@ -85,7 +104,7 @@ def compare(left, right):
             else:
                 kind = "Changed"
             if values and private:
-                old, new = ["[withheld]" if v is not MISSING else v for v in (old, new)]
+                old, new = [WITHHELD if v is not MISSING else v for v in (old, new)]
             add(kind, f"{path} / {key}", old, new)
 
     if left["redacted"] != right["redacted"]:
@@ -118,6 +137,12 @@ def compare(left, right):
             if any(r["xmp"] in {"NOT_CHECKED", "UNSUPPORTED"} for r in (x, y)):
                 fields = [{k: v for k, v in f.items() if not k.startswith("xmp_")} for f in fields]
             differences(filename, *fields, values=True)
+
+    def summary(d):
+        return {**{k: d[k] for k in ("subject", "started_utc", "status", "redacted")},
+                "fixtures": [{k: row[k] for k in ("file", "expected_sha256", "flags") if k in row}
+                             for row in d["results"][3]["data"].get("files", [])]}
+
     return {"scope": "SYNTHETIC / OFFLINE", "mask_values": private,
-            "runs": [{k: d[k] for k in ("subject", "started_utc", "status", "redacted")}
-                     for d in (left, right)], "changes": rows}
+            "runs": [summary(left), summary(right)],
+            "changes": rows}

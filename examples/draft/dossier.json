@@ -1,6 +1,6 @@
 {
   "subject": "draft.invalid",
-  "started_utc": "2026-12-27T21:05:04+00:00",
+  "started_utc": "2026-12-29T12:35:30+00:00",
   "results": [
     {
       "name": "Mail",
@@ -185,7 +185,11 @@
       "xmp_producer"
     ]
   },
+  "policy_sha256": "6e0f6ebb177788c2e899ccdc3577db220fb57728f1a56c6c3e8a48833d17d7a3",
+  "schema_version": "1.2",
+  "package_version": "1.2.0",
+  "python_version": "3.13.9",
   "scope": "SYNTHETIC / OFFLINE",
-  "schema": "recontrace.training.v1.1",
+  "schema": "recontrace.training.v1.2",
   "redacted": false
 }

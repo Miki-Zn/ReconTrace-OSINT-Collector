@@ -43,6 +43,7 @@ def test_examples_match_fresh_data(name, case, trouble):
     saved = json.loads((folder / "dossier.json").read_text(encoding="utf-8"))
     result = run(case, (*VALID, "broken.pdf") if trouble else VALID, trouble)
     result.started_utc = saved["started_utc"]
+    result.python_version = saved["python_version"]  # Recorded builder, not the test runner.
     for file, text in render(result, trouble).items():
         assert (folder / file).read_text(encoding="utf-8") == text
         if file.endswith(".html"):
